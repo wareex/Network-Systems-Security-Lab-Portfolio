@@ -1,0 +1,108 @@
+
+
+Class A
+0. WILD CARD
+127. DIAGNOSIS OR LOOP BACK TEST
+
+classs A (1-126)
+
+
+Class B
+Frst bit of the frst byte turn ON & second bit OFF (Permanently):
+10000000		.00000000.00000000.00000000. = 128.0.0.0
+10000001		.00000000.00000000.00000000. = 129.0.0.0
+10000010		.00000000.00000000.00000000. = 130.0.0.0
+10000011		.00000000.00000000.00000000. = 131.0.0.0
+10111111		.00000000.00000000.00000000. = 191.0.0.0
+
+class B (128 -- 191)
+
+Class C
+Frst two bit of the frst byte turn ON & thrd bit OFF (Permanently):
+11000000		.00000000.00000000.00000000. = 192.0.0.0
+10000001		.00000000.00000000.00000000. = 129.0.0.0
+10000010		.00000000.00000000.00000000. = 130.0.0.0
+10000011		.00000000.00000000.00000000. = 131.0.0.0
+10111111		.00000000.00000000.00000000. = 191.0.0.0
+
+class c (192 -- 223)
+
+Class D (224 -- 239) Multicast
+Class E (240 -- 255) Research
+
+NETWORK INDICATOR : 1
+HOST INDICATOR : 0
+
+CIDR(CLASSLESS INTER-DOMAIN ROUTING): 0-32 is a value helping to know where the net is to be
+			DEFAULT CIDR:
+CLASS A: /8 (below 8 NOT SUBNETTABLE) (exactly 8 IS A SINGLE NETWORK)
+N.H.H.H
+CLASS B: /16 
+N.N.H.H
+CLASS C: /24
+N.N.N.H
+
+
+I.E
+/0						SUBNET MASK
+00000000.00000000.00000000.00000000		0.0.0.0
+/1
+10000000.00000000.00000000.00000000		128.0.0.0
+/8
+11111111.00000000.00000000.00000000		255.0.0.0
+/16
+11111111.11111111.00000000.00000000		255.255.0.0
+/24
+11111111.11111111.11111111.00000000		255.255.255.0
+
+PRIVATE IP ADDR:
+CLASS A: 10.0.0.0	- 10.255.255.255
+CLASS B: 172.16.0.0	- 172.31.255.255
+CLASS C: 192.168.0.0	- 192.168.255.255
+
+	CGNAT
+ISP ----->1 PUBLIC IP --------> ROUTER --------> DHCP ---------> LOCAL IP ADDR
+
+SUBNETTING:
+192.168.0.0/26
+A. How many NET ADDR can be derived frm d given addr
+B. How many host can each pf the netw accomodate
+C. What is the range for each network addr
+D. what is the broadcast addr of each netw
+E. what are the valid host addr
+
+formulae:
+A. 2^x (whr X = the number of bit tunred on in the host portion)
+B. (2^y)-2 (whr Y = the number of bit turned off in the host portion)
+C. 256 (block size)- subnet_mask
+D. The IP addr before the next netw
+E. The IP addr after the network addr to the ip addr before the broadcast addr
+
+ans:
+192.168.0.0/26
+
+32-26 = 6
+CIDR:		11111111.11111111.11111111.11000000
+SUBNET MASK	255.255.255.192
+CLASS C		N.N.N.H
+
+A. 2^2 = 4 networks
+B. (2^6) - 2 = 64 -2 = 62
+C. 256 - 192 = +64 (range)
+	192.168.0.0
+	192.168.0.64
+	192.168.0.128
+	192.168.0.192
+	
+D. 	192.168.0.63
+	192.168.0.127
+	192.168.0.191
+	192.168.0.255
+	
+E.	192.168.0.1	192.168.0.62
+	192.168.0.65	192.168.0.126
+	192.168.0.129	192.168.0.190
+	192.168.0.193	192.168.0.254
+	
+
+

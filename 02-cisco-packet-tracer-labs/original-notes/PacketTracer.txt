@@ -1,0 +1,59 @@
+192.168.0.62/29
+================================================
+Setting up the network IP for Router Gigabytes interface
+a. Enter router setting and go to CLI
+b.Then type your configuration:
+	en
+	conf t
+	hostname YOUR_HOSTNAME (i.e major)
+	banner motd @BANNER_NAME@
+	enable pass 1234
+	lin con 0
+	pass YOUR_PASS
+	login
+	lin aux 0
+	pass YOUR_PASS
+	login
+	lin vty 0 5 (ANY RANGE OF NUMBERS OF DEVICE INTENDED)
+	pass YOUR_PASS
+	login
+	
+	
+=====================
+interface
+====================
+	int DEVICE {i.e gig 0/0 gig 0/1 .... se 0/0/0}
+	ip add YOUR_IP IP_SUBNET_MASK
+	no shut
+	
+	do w m
+
+
+============================================
+DHCP
+================================================
+ip dchp excluded-address 192.168.0.1 192.168.0.3
+ip dhcp pool pool0
+network 192.168.0.0 255.255.255.248
+default-router 192.168.0.1
+
+/CIDR
+ip dchp excluded-address 192.168.A.A -------> 192.168.A.A
+ip dhcp pool POOL_NAME
+network NET ADDR SUBNET MASK
+default-router Router_ADDRESS
+
+ip helper-addres NET_IP
+
+SERVER=================
+
+
+Assignmet
+2911 router (3 net)
+Add server (use to assign IP to last network)
+AND your router to assign the two network
+
+==============================
+DNS SERVER SETUP?
+WEB SERVER SETUP?
+

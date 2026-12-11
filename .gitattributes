@@ -1,0 +1,6 @@
+* text=auto
+*.pkt binary
+*.png binary
+*.cfg text eol=lf
+*.md text eol=lf
+*.py text eol=lf

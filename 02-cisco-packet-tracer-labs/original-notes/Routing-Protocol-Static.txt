@@ -1,0 +1,20 @@
+Routing Protocol: 
+Static vs Dynamic
+
+
+***static prompt:=======================
+ip route NETADDR SUBNETMASK NEXTHOP ADMINISTRATIVE_DSTNCE
+
+
+***Dy:==================================
+OSPF(open shortest path firt)
+RIP (Routing )
+RGIP
+IGRP
+EIGRP (Ehnaced interior gateway routing protocol)
+BDP (Border gateway protocol
+
+
+DCE vs DTE
+CISCO router clock
+VLSM (Variable Lenght Subnet Mask)

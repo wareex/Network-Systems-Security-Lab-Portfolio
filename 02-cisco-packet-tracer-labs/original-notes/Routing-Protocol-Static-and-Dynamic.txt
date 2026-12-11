@@ -1,0 +1,49 @@
+Routing Protocol: 
+Static vs Dynamic
+
+
+========================================
+set up serial interface as /30 to have two useable IPs (no excess):
+
+int se 0/0/0
+ip add YOUR_IP IP_SUBNET_MASK
+clock rate TIME/SEC (i.e 9600)
+no shut (*** for both end of the port)
+do w m
+
+
+***STATIC ROUTING prompt:=======================
+***on the serial port:
+ip route NETADDR SUBNETMASK NEXTHOP ADMINISTRATIVE_DSTNCE
+=================================
+
+configure:===========================
+show ip route
+
+
+***Dy:==================================
+OSPF(open shortest path firt)
+RIP (Routing )
+RGIP
+IGRP
+EIGRP (Ehnaced interior gateway routing protocol)
+BDP (Border gateway protocol
+
+
+DCE vs DTE
+CISCO router clock
+VLSM (Variable Lenght Subnet Mask)
+
+======================================
+***DYNAMIC ROUTING prompt (RIP):=======================
+***on the serial port:
+===========================================================
+i.e==ON ROUTER0== connected devices gig int ip (192.168.1.0) and connected LAN network to the router 10.0.0.0
+============================================================
+router rip
+version 2 (dynamic specifically)
+no auto-summary
+net 192.168.1.0
+net 10.0.0.0
+
+=================================
